@@ -6,12 +6,17 @@ export interface RunResult {
   error?: Error;
 }
 
+// Only .cmd/.bat shims (e.g. npm) need cmd.exe; real executables are spawned directly so paths with spaces work.
+function needsShell(command: string): boolean {
+  return process.platform === 'win32' && (/\.(cmd|bat)$/i.test(command) || command === 'npm');
+}
+
 export function runBinary(command: string, args: string[] = []): RunResult {
   const result = spawnSync(command, args, {
     stdio: 'inherit',
     cwd: process.cwd(),
     env: process.env,
-    shell: process.platform === 'win32'
+    shell: needsShell(command)
   });
 
   return {
@@ -57,7 +62,7 @@ export function runBinaryCapture(
   const result = spawnSync(command, args, {
     cwd: process.cwd(),
     env: process.env,
-    shell: process.platform === 'win32',
+    shell: needsShell(command),
     encoding: 'utf8'
   });
 
