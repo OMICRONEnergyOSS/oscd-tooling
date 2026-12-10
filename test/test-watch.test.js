@@ -70,7 +70,6 @@ test("visual baseline updates retain their existing behavior", async t => {
 
 test("the compiler watch command rebuilds JavaScript after a source edit", { timeout: 20000 }, async t => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "oscd-test-watch-"));
-  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   fs.writeFileSync(path.join(cwd, "tsconfig.json"), JSON.stringify({
     compilerOptions: { outDir: "dist", types: [] },
     include: ["example.ts"],
@@ -89,6 +88,8 @@ test("the compiler watch command rebuilds JavaScript after a source edit", { tim
   t.after(async () => {
     compiler.kill();
     await closed;
+    // Windows cannot delete a directory that is still the compiler's cwd
+    fs.rmSync(cwd, { recursive: true, force: true });
   });
 
   async function waitForOutput(value) {
