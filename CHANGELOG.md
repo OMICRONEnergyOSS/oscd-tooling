@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.9](https://github.com/OMICRONEnergyOSS/oscd-tooling/compare/oscd-tooling-v0.0.8...oscd-tooling-v0.0.9) (2026-12-10)
+
+
+### Bug Fixes
+
+* **core:** spawn executables directly so paths with spaces work on Windows ([d7feff7](https://github.com/OMICRONEnergyOSS/oscd-tooling/commit/d7feff7b4dfbe703a2580bb92c999607e814fdd4))
+
 ## [0.0.8](https://github.com/OMICRONEnergyOSS/oscd-tooling/compare/oscd-tooling-v0.0.7...oscd-tooling-v0.0.8) (2026-10-12)
 
 
